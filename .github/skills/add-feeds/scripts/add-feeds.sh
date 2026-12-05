@@ -122,9 +122,8 @@ if [[ -n "$issue_ref" ]]; then
 	fi
 fi
 timeout_seconds="${ADD_FEEDS_TIMEOUT:-20}"
-max_bytes="${ADD_FEEDS_MAX_BYTES:-31457280}"
-if ! [[ "$timeout_seconds" =~ ^[1-9][0-9]*$ && "$max_bytes" =~ ^[1-9][0-9]*$ ]]; then
-	printf 'ADD_FEEDS_TIMEOUT and ADD_FEEDS_MAX_BYTES must be positive integers.\n' >&2
+if ! [[ "$timeout_seconds" =~ ^[1-9][0-9]*$ ]]; then
+	printf 'ADD_FEEDS_TIMEOUT must be a positive integer.\n' >&2
 	exit 2
 fi
 
@@ -282,7 +281,7 @@ while IFS= read -r manifest_line || [[ -n "$manifest_line" ]]; do
 	esac
 	parser_type="${parser_name%%:*}"
 	case "$parser_type" in
-		""|ColonURL|SpaceURL|Split) ;;
+		""|ColonURL|SpaceURL|Split|MTProto) ;;
 		*)
 			printf 'Line %s: parser "%s" is not registered by this project.\n' "$line_number" "$parser_type" >&2
 			has_errors=true
@@ -324,7 +323,7 @@ while IFS= read -r manifest_line || [[ -n "$manifest_line" ]]; do
 	if [[ "$transformer_name" != curl ]]; then
 		if ! "$fetch_client" --fail --location --silent --show-error \
 			--proto '=http,https' --proto-redir '=http,https' \
-			--connect-timeout 10 --max-time "$timeout_seconds" --max-filesize "$max_bytes" \
+			--connect-timeout 10 --max-time "$timeout_seconds" \
 			--output "$body_file" "$url"; then
 			printf 'Line %s: feed request failed: %s\n' "$line_number" "$url" >&2
 			has_errors=true
@@ -346,7 +345,7 @@ while IFS= read -r manifest_line || [[ -n "$manifest_line" ]]; do
 			continue
 		fi
 	fi
-	if [[ "$transformer_name" == curl || "$transformer_name" == json || "$transformer_name" == mtproto || "$transformer_name" == singbox || "$parser_type" == Split ]]; then
+	if [[ "$transformer_name" == curl || "$transformer_name" == json || "$transformer_name" == mtproto || "$transformer_name" == singbox || "$parser_type" == Split || "$parser_type" == MTProto ]]; then
 		validation_dir="$temp_dir/transformer-validation-$line_number"
 		mkdir -p "$validation_dir/sources"
 		printf '%s\n' "$source_entry" > "$validation_dir/sources/$protocol.txt"
@@ -356,7 +355,7 @@ while IFS= read -r manifest_line || [[ -n "$manifest_line" ]]; do
 			continue
 		fi
 	fi
-	if [[ "$transformer_name" != curl && "$transformer_name" != json && "$transformer_name" != mtproto && "$transformer_name" != singbox && "$parser_type" != Split ]] && ! matches_expected_format "$preview_file" "$parser_type" "$transformer_name"; then
+	if [[ "$transformer_name" != curl && "$transformer_name" != json && "$transformer_name" != mtproto && "$transformer_name" != singbox && "$parser_type" != Split && "$parser_type" != MTProto ]] && ! matches_expected_format "$preview_file" "$parser_type" "$transformer_name"; then
 		printf 'Line %s: response sample does not match the configured format.\n' "$line_number" >&2
 		has_errors=true
 		continue
