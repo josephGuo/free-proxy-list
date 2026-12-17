@@ -147,6 +147,29 @@ source_url_exists() {
 	return 1
 }
 
+is_first_party_url() {
+	local url="$1"
+	local host path
+	if [[ "$url" =~ ^https?://([^/:?#]+)([^?#]*) ]]; then
+		host="${BASH_REMATCH[1],,}"
+		path="${BASH_REMATCH[2],,}"
+	else
+		return 1
+	fi
+	host="${host##*@}"
+	host="${host%.}"
+	host="${host%%:*}"
+
+	if [[ "$host" == getfreeproxy.com || "$host" == *.getfreeproxy.com ]]; then
+		return 0
+	fi
+	if [[ "$host" == github.com || "$host" == www.github.com || "$host" == raw.githubusercontent.com ]] &&
+		[[ "$path" =~ ^/gfpcom/free-proxy-list(\.git)?(/|$) ]]; then
+		return 0
+	fi
+	return 1
+}
+
 matches_expected_format() {
 	local sample_file="$1"
 	local parser_name="$2"
@@ -238,6 +261,11 @@ while IFS= read -r manifest_line || [[ -n "$manifest_line" ]]; do
 		has_errors=true
 		continue
 	fi
+	if is_first_party_url "$url"; then
+		printf 'Line %s: first-party feed URL is excluded: %s\n' "$line_number" "$url" >&2
+		has_errors=true
+		continue
+	fi
 	if [[ -n "$issue_ref" ]]; then
 		candidate_paths_json="$(jq -c '[.[].candidate_paths[]] | unique' <<< "$candidate_record")"
 		candidate_paths_count="$(jq 'length' <<< "$candidate_paths_json")"
@@ -272,7 +300,7 @@ while IFS= read -r manifest_line || [[ -n "$manifest_line" ]]; do
 
 	transformer_name="${transformer_spec%%:*}"
 	case "$transformer_name" in
-		""|raw|base64|mtproto|json|clash|singbox|link|curl) ;;
+		""|raw|base64|mtproto|json|clash|singbox|link|list|curl) ;;
 		*)
 			printf 'Line %s: transformer "%s" is not registered by this project.\n' "$line_number" "$transformer_name" >&2
 			has_errors=true
@@ -345,7 +373,7 @@ while IFS= read -r manifest_line || [[ -n "$manifest_line" ]]; do
 			continue
 		fi
 	fi
-	if [[ "$transformer_name" == curl || "$transformer_name" == json || "$transformer_name" == mtproto || "$transformer_name" == singbox || "$parser_type" == Split || "$parser_type" == MTProto ]]; then
+	if [[ "$transformer_name" == curl || "$transformer_name" == json || "$transformer_name" == mtproto || "$transformer_name" == singbox || "$transformer_name" == list || "$transformer_name" == clash || "$transformer_name" == base64 || "$parser_type" == Split || "$parser_type" == MTProto ]]; then
 		validation_dir="$temp_dir/transformer-validation-$line_number"
 		mkdir -p "$validation_dir/sources"
 		printf '%s\n' "$source_entry" > "$validation_dir/sources/$protocol.txt"
@@ -355,7 +383,7 @@ while IFS= read -r manifest_line || [[ -n "$manifest_line" ]]; do
 			continue
 		fi
 	fi
-	if [[ "$transformer_name" != curl && "$transformer_name" != json && "$transformer_name" != mtproto && "$transformer_name" != singbox && "$parser_type" != Split && "$parser_type" != MTProto ]] && ! matches_expected_format "$preview_file" "$parser_type" "$transformer_name"; then
+	if [[ "$transformer_name" != curl && "$transformer_name" != json && "$transformer_name" != mtproto && "$transformer_name" != singbox && "$transformer_name" != list && "$transformer_name" != clash && "$transformer_name" != base64 && "$parser_type" != Split && "$parser_type" != MTProto ]] && ! matches_expected_format "$preview_file" "$parser_type" "$transformer_name"; then
 		printf 'Line %s: response sample does not match the configured format.\n' "$line_number" >&2
 		has_errors=true
 		continue

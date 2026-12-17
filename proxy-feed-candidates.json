@@ -1729,23 +1729,6 @@
       "last_imported_at": "2026-12-04T01:06:25Z"
     },
     {
-      "repository": "Billow001/free-nodes-sub",
-      "url": "https://github.com/Billow001/free-nodes-sub",
-      "last_pushed_utc": "2026-12-03",
-      "candidate_paths": [
-        "FreeNodes001.yaml",
-        "mobile_sub.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 208,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/208"
-      },
-      "source_issue": null
-    },
-    {
       "repository": "AmazingCoderA/PypsCFG",
       "url": "https://github.com/AmazingCoderA/PypsCFG",
       "last_pushed_utc": "2026-12-04",
@@ -1754,14 +1737,106 @@
         "output/BlackHy2Trojan.txt",
         "output/FavoriteSubBlack.txt"
       ],
-      "status": "pending",
+      "status": "partial",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Partial: output/BlackFiltredHy2VlessTrojan.txt and output/BlackHy2Trojan.txt imported to sources/auto.txt. output/FavoriteSubBlack.txt is empty (HTTP 200 but 0 bytes) and will not be pursued.",
       "tracking_issue": {
         "number": 208,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/208"
       },
-      "source_issue": null
+      "source_issue": null,
+      "imported_paths": [
+        "output/BlackFiltredHy2VlessTrojan.txt",
+        "output/BlackHy2Trojan.txt"
+      ],
+      "duplicate_paths": [],
+      "imported_sources": [
+        {
+          "protocol": "auto",
+          "source_entry": "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/BlackFiltredHy2VlessTrojan.txt",
+          "candidate_path": "output/BlackFiltredHy2VlessTrojan.txt",
+          "imported_at": "2026-12-17T08:57:23Z"
+        },
+        {
+          "protocol": "auto",
+          "source_entry": "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/BlackHy2Trojan.txt",
+          "candidate_path": "output/BlackHy2Trojan.txt",
+          "imported_at": "2026-12-17T08:57:23Z"
+        }
+      ],
+      "last_reviewed_at": "2026-12-17T08:57:23Z",
+      "last_imported_at": "2026-12-17T08:57:23Z"
+    },
+    {
+      "repository": "teknovpnhub/v2ray-subscription",
+      "url": "https://github.com/teknovpnhub/v2ray-subscription",
+      "last_pushed_utc": "2026-12-05",
+      "candidate_paths": [
+        "server_history.txt",
+        "servers.txt",
+        "servers.warp.txt"
+      ],
+      "status": "partial",
+      "category": "subscription",
+      "decision": "Partial: server_history.txt and servers.txt imported to sources/auto.txt. servers.warp.txt is Clash YAML containing only WireGuard proxies, which the current clash transformer cannot convert; support is tracked in gfpcom/free-proxy-list#230. Not included or pursued in this feed-import PR.",
+      "tracking_issue": {
+        "number": 208,
+        "url": "https://github.com/gfpcom/free-proxy-list/issues/208"
+      },
+      "source_issue": 230,
+      "imported_paths": [
+        "server_history.txt",
+        "servers.txt"
+      ],
+      "duplicate_paths": [],
+      "imported_sources": [
+        {
+          "protocol": "auto",
+          "source_entry": "https://raw.githubusercontent.com/teknovpnhub/v2ray-subscription/main/server_history.txt",
+          "candidate_path": "server_history.txt",
+          "imported_at": "2026-12-17T08:57:23Z"
+        },
+        {
+          "protocol": "auto",
+          "source_entry": "https://raw.githubusercontent.com/teknovpnhub/v2ray-subscription/main/servers.txt",
+          "candidate_path": "servers.txt",
+          "imported_at": "2026-12-17T08:57:23Z"
+        }
+      ],
+      "last_reviewed_at": "2026-12-17T09:04:10Z",
+      "last_imported_at": "2026-12-17T08:57:23Z"
+    },
+    {
+      "repository": "luckylukam/tel-fetch1",
+      "url": "https://github.com/luckylukam/tel-fetch1",
+      "last_pushed_utc": "2026-12-05",
+      "candidate_paths": [
+        "output/clash.yaml",
+        "output/clash_untested.yaml",
+        "output/singbox.json"
+      ],
+      "status": "partial",
+      "category": "subscription",
+      "decision": "Partial: output/singbox.json imported to sources/auto.txt. output/clash.yaml and output/clash_untested.yaml contain proxy records, but both Clash YAML documents use invalid UTF-16 surrogate-pair escapes (for example, \\ud83c\\udf4b) in proxy-groups; the Go YAML decoder rejects the whole document. These two paths are omitted and will not be pursued in this feed-import PR.",
+      "tracking_issue": {
+        "number": 208,
+        "url": "https://github.com/gfpcom/free-proxy-list/issues/208"
+      },
+      "source_issue": null,
+      "imported_paths": [
+        "output/singbox.json"
+      ],
+      "duplicate_paths": [],
+      "imported_sources": [
+        {
+          "protocol": "auto",
+          "source_entry": "https://raw.githubusercontent.com/luckylukam/tel-fetch1/main/output/singbox.json,singbox",
+          "candidate_path": "output/singbox.json",
+          "imported_at": "2026-12-17T08:57:23Z"
+        }
+      ],
+      "last_reviewed_at": "2026-12-17T09:08:09Z",
+      "last_imported_at": "2026-12-17T08:57:23Z"
     },
     {
       "repository": "gfpcom/free-proxy-list",
@@ -1782,127 +1857,6 @@
       "source_issue": null
     },
     {
-      "repository": "ImNiYeYe/proxy-node-list",
-      "url": "https://github.com/ImNiYeYe/proxy-node-list",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "all.txt",
-        "all_base64.txt",
-        "clash.yaml"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 208,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/208"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "paidtrickbyrizwan-sudo/free-proxy-list",
-      "url": "https://github.com/paidtrickbyrizwan-sudo/free-proxy-list",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "proxies/all.json",
-        "proxies/all.txt",
-        "proxies/http.txt"
-      ],
-      "status": "pending",
-      "category": "proxy-list",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 213,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/213"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "teknovpnhub/v2ray-subscription",
-      "url": "https://github.com/teknovpnhub/v2ray-subscription",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "server_history.txt",
-        "servers.txt",
-        "servers.warp.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 208,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/208"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "ZendanTeam/SS44-sub",
-      "url": "https://github.com/ZendanTeam/SS44-sub",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "SS44-clash.yaml"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 208,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/208"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "luckylukam/tel-fetch1",
-      "url": "https://github.com/luckylukam/tel-fetch1",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "output/clash.yaml",
-        "output/clash_untested.yaml",
-        "output/singbox.json"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 208,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/208"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "mhyrv/v2ray-stash",
-      "url": "https://github.com/mhyrv/v2ray-stash",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "output/sub.txt",
-        "output/sub_base64.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 208,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/208"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "Z-ikko/ZikkO-Vpn-configs",
-      "url": "https://github.com/Z-ikko/ZikkO-Vpn-configs",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "sub/all.txt"
-      ],
-      "status": "pending",
-      "category": "triage",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 214,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/214"
-      },
-      "source_issue": null
-    },
-    {
       "repository": "Nexuspt753/GitHub-Sub-Scanner",
       "url": "https://github.com/Nexuspt753/GitHub-Sub-Scanner",
       "last_pushed_utc": "2026-12-05",
@@ -1911,14 +1865,35 @@
         "subs/all.b64.txt",
         "subs/all.txt"
       ],
-      "status": "pending",
+      "status": "partial",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Partial: subs/all.txt and subs/all.b64.txt imported to sources/auto.txt. results.json is reachable JSON scanner metadata but lacks complete canonical proxy credentials/transport fields; unsupported format support tracked in gfpcom/free-proxy-list#227.",
       "tracking_issue": {
         "number": 208,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/208"
       },
-      "source_issue": null
+      "source_issue": 227,
+      "imported_paths": [
+        "subs/all.b64.txt",
+        "subs/all.txt"
+      ],
+      "duplicate_paths": [],
+      "imported_sources": [
+        {
+          "protocol": "auto",
+          "source_entry": "https://raw.githubusercontent.com/Nexuspt753/GitHub-Sub-Scanner/main/subs/all.txt",
+          "candidate_path": "subs/all.txt",
+          "imported_at": "2026-12-17T08:57:23Z"
+        },
+        {
+          "protocol": "auto",
+          "source_entry": "https://raw.githubusercontent.com/Nexuspt753/GitHub-Sub-Scanner/main/subs/all.b64.txt,base64",
+          "candidate_path": "subs/all.b64.txt",
+          "imported_at": "2026-12-17T08:57:23Z"
+        }
+      ],
+      "last_reviewed_at": "2026-12-17T08:57:23Z",
+      "last_imported_at": "2026-12-17T08:57:23Z"
     },
     {
       "repository": "jingjiangze/node-radar",
@@ -1928,49 +1903,19 @@
         "dist/clash-lite.yaml",
         "dist/clash.yaml"
       ],
-      "status": "pending",
+      "status": "unsupported",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Unsupported: both dist/clash-lite.yaml and dist/clash.yaml return HTTP 404 from the candidate repository/path, so neither will be pursued.",
       "tracking_issue": {
         "number": 208,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/208"
       },
-      "source_issue": null
-    },
-    {
-      "repository": "mohammadaz2/v2rayConfigsForYou",
-      "url": "https://github.com/mohammadaz2/v2rayConfigsForYou",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "sub/trojan.txt",
-        "sub/vless.txt",
-        "sub/vmess.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 208,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/208"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "Brown8600/free-vpn-sub-bilingual",
-      "url": "https://github.com/Brown8600/free-vpn-sub-bilingual",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "configs/all.full.txt",
-        "configs/all.short.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 209,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/209"
-      },
-      "source_issue": null
+      "source_issue": null,
+      "imported_paths": [],
+      "duplicate_paths": [],
+      "imported_sources": [],
+      "last_reviewed_at": "2026-12-17T08:57:23Z",
+      "last_imported_at": "2026-12-17T08:57:23Z"
     },
     {
       "repository": "zhimingyang25/v2rayn-subscription",
@@ -1979,14 +1924,19 @@
       "candidate_paths": [
         "subscriptions/v2rayn-tls-http.txt"
       ],
-      "status": "pending",
+      "status": "unsupported",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Unsupported: subscriptions/v2rayn-tls-http.txt is Base64 containing 19 v2rayn://http/<base64-JSON> records plus a few standard URIs. The mixed feed cannot be placed in auto.txt because the current parser cannot infer the custom V2RayN scheme; support is tracked in gfpcom/free-proxy-list#231. The path is not imported in this feed-import PR.",
       "tracking_issue": {
         "number": 209,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/209"
       },
-      "source_issue": null
+      "source_issue": 231,
+      "imported_paths": [],
+      "duplicate_paths": [],
+      "imported_sources": [],
+      "last_reviewed_at": "2026-12-17T09:26:32Z",
+      "last_imported_at": "2026-12-17T09:26:32Z"
     },
     {
       "repository": "NiREvil/vless",
@@ -1997,30 +1947,19 @@
         "edge/assets/clash-12.yml",
         "edge/assets/clash-meta-wg-template.yml"
       ],
-      "status": "pending",
+      "status": "unsupported",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Unsupported: edge/assets/clash-11.yaml is a template/example with placeholder servers such as `server` and `[YOUR_SERVER_IP]`; edge/assets/clash-12.yml is an invalid Clash shape with `proxies` as a mapping rather than a list; edge/assets/clash-meta-wg-template.yml contains unresolved `__PROXIES_BLOCK__` and `__PROXY_GROUPS_BLOCK__` placeholders and no proxy records. None are usable feeds, so they will not be pursued.",
       "tracking_issue": {
         "number": 209,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/209"
       },
-      "source_issue": null
-    },
-    {
-      "repository": "d4rk-n0153/ech-sub-live",
-      "url": "https://github.com/d4rk-n0153/ech-sub-live",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "subscription.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 209,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/209"
-      },
-      "source_issue": null
+      "source_issue": null,
+      "imported_paths": [],
+      "duplicate_paths": [],
+      "imported_sources": [],
+      "last_reviewed_at": "2026-12-17T09:26:32Z",
+      "last_imported_at": "2026-12-17T09:26:32Z"
     },
     {
       "repository": "VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy",
@@ -2031,14 +1970,35 @@
         "combine/clash.config.yaml",
         "combine/clashsub.txt"
       ],
-      "status": "pending",
+      "status": "partial",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Partial: combine/clash.config.yaml and combine/clashsub.txt imported to sources/auto.txt with `clash` and `list:clash` transformers. combine/clash.config.template.yaml is a placeholder template containing only a dummy `{\"key\":\"value\"}` proxy; not imported or pursued.",
       "tracking_issue": {
         "number": 209,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/209"
       },
-      "source_issue": null
+      "source_issue": null,
+      "imported_paths": [
+        "combine/clash.config.yaml",
+        "combine/clashsub.txt"
+      ],
+      "duplicate_paths": [],
+      "imported_sources": [
+        {
+          "protocol": "auto",
+          "source_entry": "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml,clash",
+          "candidate_path": "combine/clash.config.yaml",
+          "imported_at": "2026-12-17T09:26:32Z"
+        },
+        {
+          "protocol": "auto",
+          "source_entry": "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clashsub.txt,list:clash",
+          "candidate_path": "combine/clashsub.txt",
+          "imported_at": "2026-12-17T09:26:32Z"
+        }
+      ],
+      "last_reviewed_at": "2026-12-17T09:26:32Z",
+      "last_imported_at": "2026-12-17T09:26:32Z"
     },
     {
       "repository": "sinavm/SVM",
@@ -2049,14 +2009,19 @@
         "lite/subscriptions/singbox/hy2.json",
         "lite/subscriptions/singbox/mix.json"
       ],
-      "status": "pending",
+      "status": "unsupported",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Unsupported: all three recorded paths return HTTP 404 from raw.githubusercontent.com and the repository is not found; no feeds are available to import.",
       "tracking_issue": {
         "number": 209,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/209"
       },
-      "source_issue": null
+      "source_issue": null,
+      "imported_paths": [],
+      "duplicate_paths": [],
+      "imported_sources": [],
+      "last_reviewed_at": "2026-12-17T09:26:32Z",
+      "last_imported_at": "2026-12-17T09:26:32Z"
     },
     {
       "repository": "BOB0098/nodes",
@@ -2085,49 +2050,35 @@
         "out/nodes.json",
         "out/proxies_only.yaml"
       ],
-      "status": "pending",
+      "status": "partial",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Partial: out/clash.yaml and out/proxies_only.yaml imported to sources/auto.txt with the `clash` transformer. out/nodes.json contains scanner metadata without required credentials to build complete proxy URIs; support is tracked in gfpcom/free-proxy-list#227 and this path is not imported in this PR.",
       "tracking_issue": {
         "number": 209,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/209"
       },
-      "source_issue": null
-    },
-    {
-      "repository": "aghorbani84/ray-finder",
-      "url": "https://github.com/aghorbani84/ray-finder",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "output/clash-china.yaml",
-        "output/clash-iran.yaml",
-        "output/clash-russia.yaml"
+      "source_issue": 227,
+      "imported_paths": [
+        "out/clash.yaml",
+        "out/proxies_only.yaml"
       ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 209,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/209"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "Surfboardv2ray/phoenix",
-      "url": "https://github.com/Surfboardv2ray/phoenix",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "sub_links.txt",
-        "sub_links_all.txt"
+      "duplicate_paths": [],
+      "imported_sources": [
+        {
+          "protocol": "auto",
+          "source_entry": "https://raw.githubusercontent.com/zueston/proxy-hub/main/out/clash.yaml,clash",
+          "candidate_path": "out/clash.yaml",
+          "imported_at": "2026-12-17T09:26:32Z"
+        },
+        {
+          "protocol": "auto",
+          "source_entry": "https://raw.githubusercontent.com/zueston/proxy-hub/main/out/proxies_only.yaml,clash",
+          "candidate_path": "out/proxies_only.yaml",
+          "imported_at": "2026-12-17T09:26:32Z"
+        }
       ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 209,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/209"
-      },
-      "source_issue": null
+      "last_reviewed_at": "2026-12-17T09:26:32Z",
+      "last_imported_at": "2026-12-17T09:26:32Z"
     },
     {
       "repository": "shifeiquan520/shifeiquan3",
@@ -2137,14 +2088,28 @@
         "output/clash.yaml",
         "output/nodes.json"
       ],
-      "status": "pending",
+      "status": "partial",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Partial: output/clash.yaml imported to sources/auto.txt with the `clash` transformer. output/nodes.json contains scanner metadata without required credentials to build complete proxy URIs; support is tracked in gfpcom/free-proxy-list#227 and this path is not imported in this PR.",
       "tracking_issue": {
         "number": 209,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/209"
       },
-      "source_issue": null
+      "source_issue": 227,
+      "imported_paths": [
+        "output/clash.yaml"
+      ],
+      "duplicate_paths": [],
+      "imported_sources": [
+        {
+          "protocol": "auto",
+          "source_entry": "https://raw.githubusercontent.com/shifeiquan520/shifeiquan3/main/output/clash.yaml,clash",
+          "candidate_path": "output/clash.yaml",
+          "imported_at": "2026-12-17T09:26:32Z"
+        }
+      ],
+      "last_reviewed_at": "2026-12-17T09:26:32Z",
+      "last_imported_at": "2026-12-17T09:26:32Z"
     },
     {
       "repository": "mani-moh/pattn",
@@ -2165,22 +2130,6 @@
       "source_issue": null
     },
     {
-      "repository": "HamoonSoleimani/Pr0xySh4rk",
-      "url": "https://github.com/HamoonSoleimani/Pr0xySh4rk",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "Pr0xySh4rk_SubBase64.txt"
-      ],
-      "status": "pending",
-      "category": "triage",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 214,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/214"
-      },
-      "source_issue": null
-    },
-    {
       "repository": "Silentely/AdBlock-Acceleration",
       "url": "https://github.com/Silentely/AdBlock-Acceleration",
       "last_pushed_utc": "2026-12-04",
@@ -2197,74 +2146,6 @@
       "source_issue": null
     },
     {
-      "repository": "rostamimohammadamin8-dot/v2ray-new-version",
-      "url": "https://github.com/rostamimohammadamin8-dot/v2ray-new-version",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "sub.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 210,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/210"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "ssnn20012001-bot/v2ray-sub",
-      "url": "https://github.com/ssnn20012001-bot/v2ray-sub",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "nodes.txt",
-        "nodes_base64.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 210,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/210"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "lorenzazy7kenyon/free-vpn-subscriptions",
-      "url": "https://github.com/lorenzazy7kenyon/free-vpn-subscriptions",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "output/by-country/clash-AE.yaml",
-        "output/by-country/clash-AL.yaml",
-        "output/by-country/clash-AM.yaml"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 210,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/210"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "SadeghSharbaf/v2ray-subscription",
-      "url": "https://github.com/SadeghSharbaf/v2ray-subscription",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "subscription.txt",
-        "subscription_base64.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 210,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/210"
-      },
-      "source_issue": null
-    },
-    {
       "repository": "sinavm/sinavm",
       "url": "https://github.com/sinavm/sinavm",
       "last_pushed_utc": "2026-12-04",
@@ -2272,14 +2153,19 @@
         "media/latest-openvpn.json",
         "post-channels/telegram_proxy.json"
       ],
-      "status": "pending",
+      "status": "unsupported",
       "category": "mtproto",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Unsupported: both recorded raw feed paths return HTTP 404 and the candidate repository is not accessible; no feed content is available to validate or import.",
       "tracking_issue": {
         "number": 212,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/212"
       },
-      "source_issue": null
+      "source_issue": null,
+      "imported_paths": [],
+      "duplicate_paths": [],
+      "imported_sources": [],
+      "last_reviewed_at": "2026-12-17T11:12:59Z",
+      "last_imported_at": "2026-12-17T11:12:59Z"
     },
     {
       "repository": "haiwanai/free-nodes",
@@ -2299,85 +2185,18 @@
       "source_issue": null
     },
     {
-      "repository": "miraali1372/mirsub",
-      "url": "https://github.com/miraali1372/mirsub",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "subscription.txt",
-        "subscription_b64.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 210,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/210"
-      },
-      "source_issue": null
-    },
-    {
       "repository": "ValenokMC/SvoRay",
       "url": "https://github.com/ValenokMC/SvoRay",
       "last_pushed_utc": "2026-12-05",
       "candidate_paths": [
         "build/licenses/free-turn-proxy-LICENSE.txt"
       ],
-      "status": "pending",
+      "status": "unsupported",
       "category": "proxy-list",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Unsupported: build/licenses/free-turn-proxy-LICENSE.txt is a Happy Bunny License text file, not a proxy feed; no proxy records or supported feed format are present.",
       "tracking_issue": {
         "number": 213,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/213"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "Dima198987/vless-neko-subscription",
-      "url": "https://github.com/Dima198987/vless-neko-subscription",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "vless_configs.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 210,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/210"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "zxcursedzxc0721/vless-subscriptions",
-      "url": "https://github.com/zxcursedzxc0721/vless-subscriptions",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "all/vless.txt",
-        "domain/vless.txt",
-        "euro/vless.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 210,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/210"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "Andrejewild/bypass-whitelist-vpn",
-      "url": "https://github.com/Andrejewild/bypass-whitelist-vpn",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "sub.txt"
-      ],
-      "status": "pending",
-      "category": "triage",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 214,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/214"
       },
       "source_issue": null
     },
@@ -2389,14 +2208,28 @@
         "All.txt",
         "Vless.txt"
       ],
-      "status": "pending",
+      "status": "partial",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "All.txt: not pursued; it contains IP#comment records without ports rather than usable proxy endpoints. Vless.txt: imported to sources/vless.txt.",
       "tracking_issue": {
         "number": 210,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/210"
       },
-      "source_issue": null
+      "source_issue": null,
+      "imported_paths": [
+        "Vless.txt"
+      ],
+      "duplicate_paths": [],
+      "imported_sources": [
+        {
+          "protocol": "vless",
+          "source_entry": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/Vless.txt",
+          "candidate_path": "Vless.txt",
+          "imported_at": "2026-12-17T10:56:20Z"
+        }
+      ],
+      "last_reviewed_at": "2026-12-17T10:56:20Z",
+      "last_imported_at": "2026-12-17T10:56:20Z"
     },
     {
       "repository": "vaindeg/lanes-zero-leak-router",
@@ -2405,14 +2238,19 @@
       "candidate_paths": [
         "Licenses/LICENSE-sing-box.txt"
       ],
-      "status": "pending",
+      "status": "unsupported",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Licenses/LICENSE-sing-box.txt: not pursued; raw URL returns HTTP 404.",
       "tracking_issue": {
         "number": 210,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/210"
       },
-      "source_issue": null
+      "source_issue": null,
+      "imported_paths": [],
+      "duplicate_paths": [],
+      "imported_sources": [],
+      "last_reviewed_at": "2026-12-17T10:56:20Z",
+      "last_imported_at": "2026-12-17T10:56:20Z"
     },
     {
       "repository": "Maoyangui/m-ui",
@@ -2421,14 +2259,19 @@
       "candidate_paths": [
         "site/demo/sub-templates.json"
       ],
-      "status": "pending",
+      "status": "unsupported",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "site/demo/sub-templates.json: not pursued; it is a JSON template document, not a proxy feed.",
       "tracking_issue": {
         "number": 210,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/210"
       },
-      "source_issue": null
+      "source_issue": null,
+      "imported_paths": [],
+      "duplicate_paths": [],
+      "imported_sources": [],
+      "last_reviewed_at": "2026-12-17T10:56:20Z",
+      "last_imported_at": "2026-12-17T10:56:20Z"
     },
     {
       "repository": "dj8dddzy96-sys/nodegong-nodes",
@@ -2438,43 +2281,9 @@
         "nodes-vless.txt",
         "sub.txt"
       ],
-      "status": "pending",
+      "status": "unsupported",
       "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 211,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/211"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "paranoideveloper/CoreForge-Collector2",
-      "url": "https://github.com/paranoideveloper/CoreForge-Collector2",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "subscription_base64.txt",
-        "subscription_raw.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 211,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/211"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "damiryuldashbaev-oss/vless-de-subscription",
-      "url": "https://github.com/damiryuldashbaev-oss/vless-de-subscription",
-      "last_pushed_utc": "2026-12-05",
-      "candidate_paths": [
-        "sub_de.txt",
-        "sub_de_b64.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "nodes-vless.txt: not pursued; reachable raw file is empty (0 bytes). sub.txt: not pursued; reachable raw file is empty (0 bytes).",
       "tracking_issue": {
         "number": 211,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/211"
@@ -2488,9 +2297,9 @@
       "candidate_paths": [
         "sub/all.txt"
       ],
-      "status": "pending",
+      "status": "unavailable",
       "category": "triage",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
+      "decision": "Unavailable: the listed raw path sub/all.txt returns HTTP 404. Alternative repository paths sub/bl.txt, sub/fullbl.txt, and sub/wl.txt contain mixed-scheme URI feeds, but they were not listed for import in this candidate issue and are intentionally not pursued.",
       "tracking_issue": {
         "number": 214,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/214"
@@ -2510,73 +2319,6 @@
       "tracking_issue": {
         "number": 215,
         "url": "https://github.com/gfpcom/free-proxy-list/issues/215"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "splatedk-web/vless-splate-configs-country",
-      "url": "https://github.com/splatedk-web/vless-splate-configs-country",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "subscriptions/vless.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 211,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/211"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "DTQHYW/Automatic_cawling_mibei_Nodes",
-      "url": "https://github.com/DTQHYW/Automatic_cawling_mibei_Nodes",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "subscriptions/clash.yaml"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 211,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/211"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "mehrtat/vless-collector",
-      "url": "https://github.com/mehrtat/vless-collector",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "sub.txt",
-        "vless.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 211,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/211"
-      },
-      "source_issue": null
-    },
-    {
-      "repository": "dfantomasd/MyVPN-subscription",
-      "url": "https://github.com/dfantomasd/MyVPN-subscription",
-      "last_pushed_utc": "2026-12-04",
-      "candidate_paths": [
-        "public/subscription.txt",
-        "public/vless-base64.txt",
-        "public/vless.txt"
-      ],
-      "status": "pending",
-      "category": "subscription",
-      "decision": "Candidate discovered; verify reachability, content format, duplicates, and parser/transformer support before import.",
-      "tracking_issue": {
-        "number": 211,
-        "url": "https://github.com/gfpcom/free-proxy-list/issues/211"
       },
       "source_issue": null
     }
